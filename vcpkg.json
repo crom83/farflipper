@@ -1,0 +1,11 @@
+{
+  "name": "farflipper",
+  "version-string": "0.1.0",
+  "dependencies": [
+    {
+      "name": "protobuf",
+      "features": ["zlib"],
+      "platform": "(windows & static) & !osx"
+    }
+  ]
+}

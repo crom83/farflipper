@@ -6,6 +6,8 @@ ipch/
 *.opendb
 *.VC.db
 
+artefacts
+.vs
 vcpkg_installed
 _UpgradeReport_Files/
 Backup*/

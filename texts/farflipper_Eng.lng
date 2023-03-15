@@ -1,0 +1,52 @@
+.Language=English,English
+
+"FARFlipper"
+
+"&Ok"
+"&Cancel"
+"&Yes"
+"&No"
+"&Always Yes"
+"A&lways No"
+"&Retry"
+"&Skip"
+
+"FARFlipper: Settings"
+"Add FARFlipper label to &disk menu"
+"Enter FARFlipper &label"
+"&Prefix:"
+"Show timestamps"
+
+"Error"
+"Flipper not found!"
+
+"From:"
+"To:"
+"Time: %s    Remaining: %s %s"
+"Total"
+"Files:"
+"Bytes:"
+
+"Copy"
+"Copy"
+"Delete"
+"Create Directory"
+"Move"
+"Rename on Device"
+"Copy on Device"
+"Scanning directory"
+
+"Break operation?"
+
+"Enter Directory Name:"
+"Copying Selected Items"
+"Enter Destination Directory:"
+"Rename/Move %s to:"
+"Copy %s to:"
+"File already exists. \n%s\n Overwrite it?"
+"Operation Error!"
+"Deleting"
+"Are you sure?"
+"Error deleting file. \n%s\n Try repeat?"
+
+"Warning"
