@@ -1,4 +1,4 @@
 #define MAJORVERSION 1
 #define MINORVERSION 0
-#define REVISION 0
+#define REVISION 1
 #define BUILDNUMBER 0

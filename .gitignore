@@ -5,6 +5,7 @@ _ReSharper*/
 ipch/
 *.opendb
 *.VC.db
+*.aps
 
 artefacts
 .vs
