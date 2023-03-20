@@ -290,6 +290,7 @@ intptr_t WINAPI ProcessPanelEventW(const struct ProcessPanelEventInfo* Info)
 	switch (Info->Event)
 	{
 	case FE_CHANGEVIEWMODE:
+	case FE_CHANGESORTPARAMS:
 		PanelInfo PInfo;
 		PInfo.StructSize = sizeof(PanelInfo);
 		fInfo.PanelControl(Info->hPanel, FCTL_GETPANELINFO, 0, static_cast<void*>(&PInfo));

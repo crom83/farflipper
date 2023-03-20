@@ -37,7 +37,10 @@ bool protobuff::open()
 	}
 
 	for (int port(0); port < ports.GetSize(); port++) {
-		auto serial = openSerial(ports[port]);
+		int portNumber = ports[port];
+		CString deviceName;
+		deviceName.Format(L"\\\\.\\COM%d", portNumber);
+		auto serial = openSerial(deviceName);
 		if (detectFlipper(serial)) {
 			if (!loadStartupData(serial)) {
 				closeSerial(serial);
@@ -63,7 +66,7 @@ bool protobuff::open()
 			}
 
 			m_serial = serial;
-			m_port = ports[port];
+			m_port = deviceName;
 
 			return true;
 		}
@@ -734,17 +737,18 @@ bool protobuff::readData(PB::Main& received, UINT8* buffer)
 	return false;
 }
 
-strvec protobuff::availablePorts()
+simpvec protobuff::availablePorts()
 {
-	strvec devices;
+	simpvec devices;
 	CString queryName;
+
 	for (int i(0); i < 255; i++)
 	{
 		queryName.Format(L"COM%d", i);
 		auto device = static_cast<wchar_t*>(my_malloc(1024));
 		int size = QueryDosDevice(queryName, device, 1024);
 		if (size != 0) {
-			devices.Add(queryName);
+			devices.Add(i);
 		}
 	}
 	

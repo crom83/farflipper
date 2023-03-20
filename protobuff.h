@@ -47,7 +47,7 @@ private:
 	int readVariantSize();
 	bool readData(PB::Main& received, UINT8* buffer);
 
-	strvec availablePorts();
+	simpvec availablePorts();
 	void clearStartupData();
 
 public:
