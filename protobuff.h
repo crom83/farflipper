@@ -10,7 +10,7 @@
 #include "protobuf/storage.pb.h"
 #include "protobuf/system.pb.h"
 
-typedef std::function<void(int n)> FlipperProgressCallback;
+typedef std::function<bool(int n)> FlipperProgressCallback;
 
 struct FlipperFile {
 	bool isFile;

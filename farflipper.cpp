@@ -379,7 +379,9 @@ int farflipper::GetItems(PluginPanelItem* PanelItem, int ItemsNumber, const CStr
 					m_procStruct.nTransmitted += n;
 					m_procStruct.nTotalTransmitted += n;
 					m_procStruct.Unlock();
-				}};
+				}
+				return !m_bForceBreak;
+			};
 			result = protobuf.downloadFile(files[i]->src, files[i]->dst, callback) ? TRUE : FALSE;
 			if (result == FALSE)
 				result = CopyErrorDialog(LOC(MGetFile), sRes);
@@ -539,6 +541,7 @@ int farflipper::PutItems(PluginPanelItem* PanelItem, int ItemsNumber, const CStr
 					m_procStruct.nTotalTransmitted += n;
 					m_procStruct.Unlock();
 				}
+				return !m_bForceBreak;
 			};
 			result = protobuf.uploadFile(files[i]->src, files[i]->dst, callback);
 			if (result == FALSE)

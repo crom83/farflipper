@@ -226,7 +226,11 @@ bool protobuff::downloadFile(CString path, CString dest, FlipperProgressCallback
 			return false;
 		}
 
-		progress(wr);
+		if (!progress(wr)) {
+			my_free(buffer);
+			CloseHandle(hFile);
+			return true;
+		}
 
 		my_free(buffer);
 
@@ -280,7 +284,14 @@ bool protobuff::uploadFile(CString path, CString dest, FlipperProgressCallback p
 			return false;
 		}
 
-		progress(r);
+		if (!progress(r)) {
+			request->clear_file();
+			message.clear_storage_write_request();
+			my_free(readBuffer);
+			CloseHandle(hFile);
+
+			return true;
+		}
 
 		request->clear_file();
 	}
