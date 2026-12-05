@@ -325,7 +325,7 @@ intptr_t WINAPI GetFilesW(struct GetFilesInfo* Info)
 	if (result == TRUE && Info->Move)
 	{
 		Info->OpMode |= OPM_SILENT;
-		if (flipper->DeleteFiles(Info->PanelItem, static_cast<int>(Info->ItemsNumber), Info->OpMode) == FALSE)
+		if (flipper->DeleteFiles(Info->PanelItem, static_cast<int>(Info->ItemsNumber), Info->OpMode) == False)
 			return FALSE;
 
 		Info->DestPath = _C(dest);

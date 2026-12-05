@@ -39,6 +39,7 @@
 #else
 // macOS (far2mac): WinPort's windows.h, far3compat's ATL shim and FAR3 SDK
 #include <windows.h>
+#define False FALSE // MSVC accepts it in farflipperPlugin.cpp
 #include <atlbase.h>
 #include <atlmisc.h>
 #endif

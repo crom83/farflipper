@@ -49,7 +49,11 @@ int _httoi(const TCHAR* value)
 
 CString ExtractName(CString Path, bool bRev)
 {
+#ifdef _WIN32
   TCHAR slash = bRev ? _T('/') : _T('\\');
+#else
+  TCHAR slash = _T('/'); // local macOS paths use / too
+#endif
 
   if (Path.IsEmpty())
     return _T("");
@@ -66,7 +70,11 @@ CString ExtractName(CString Path, bool bRev)
 
 CString ExtractPath(CString Path, bool bRev)
 {
+#ifdef _WIN32
   TCHAR slash = bRev ? _T('/') : _T('\\');
+#else
+  TCHAR slash = _T('/'); // local macOS paths use / too
+#endif
 
   if (Path.IsEmpty())
     return _T("");
@@ -82,7 +90,11 @@ CString ExtractPath(CString Path, bool bRev)
 
 CString ExtractRoot(CString Path, bool bRev)
 {
+#ifdef _WIN32
     TCHAR slash = bRev ? _T('/') : _T('\\');
+#else
+    TCHAR slash = _T('/'); // local macOS paths use / too
+#endif
 
     if (Path.IsEmpty())
         return _T("");
@@ -358,13 +370,21 @@ int utf8ToUnicode(const char* lpMultiByteStr, WCHAR* lpWideCharStr, int cmbChars
 
 void DelEndSlash(CString& str, bool bRev)
 {
+#ifdef _WIN32
   TCHAR slash = bRev ? _T('/') : _T('\\');
+#else
+  TCHAR slash = _T('/'); // local macOS paths use / too
+#endif
   if (str.Right(1) == slash) str.Delete(str.GetLength() - 1);
 }
 
 void AddEndSlash(CString& str, bool bRev)
 {
+#ifdef _WIN32
   TCHAR slash = bRev ? _T('/') : _T('\\');
+#else
+  TCHAR slash = _T('/'); // local macOS paths use / too
+#endif
   if (str.IsEmpty()) str = slash;
   else if (str.Right(1) != slash) str += slash;
 }

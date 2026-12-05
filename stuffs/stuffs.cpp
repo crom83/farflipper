@@ -1,17 +1,26 @@
 #include "stdafx.h"
 #include "stuffs.h"
 
+#ifdef _WIN32
+#define LOCAL_SLASH _T('\\')
+#define SKIP_LEADING_SLASH(p, start) false
+#else
+#define LOCAL_SLASH _T('/')
+// a macOS path starts with /: nothing to create before it
+#define SKIP_LEADING_SLASH(p, start) ((p) == (start))
+#endif
+
 void MakeDirs(CString path)
 {
   LPTSTR DestPath = path.GetBuffer(0);
 
   for (LPTSTR ChPtr = DestPath; *ChPtr != 0; ChPtr++)
   {
-    if (*ChPtr == _T('\\'))
+    if (*ChPtr == LOCAL_SLASH && !SKIP_LEADING_SLASH(ChPtr, DestPath))
     {
       *ChPtr = 0;
       CreateDirectory(DestPath, nullptr);
-      *ChPtr = _T('\\');
+      *ChPtr = LOCAL_SLASH;
     }
   }
   CreateDirectory(DestPath, nullptr);

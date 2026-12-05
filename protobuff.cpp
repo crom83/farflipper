@@ -706,9 +706,16 @@ int protobuff::readVariantSize()
 	DWORD r = 0;
 	BYTE b = 0;
 	DWORD big = 0;
+	// A reply can be long in coming: a recursive delete of a big folder keeps
+	// the Flipper busy for seconds, longer than the port's read timeouts.
+	// Wait for its first byte up to replyTimeout; a port error ends the wait.
+	const DWORD replyTimeout = 30000;
+	const DWORD started = GetTickCount();
 	while (true) {
-		ReadFile(m_serial, &b, sizeof(b), &r, NULL);
+		BOOL ok = ReadFile(m_serial, &b, sizeof(b), &r, NULL);
 		if (r == 0) {
+			if (ok && shift == 0 && GetTickCount() - started < replyTimeout)
+				continue;
 			return 0;
 		}
 		big = b;
