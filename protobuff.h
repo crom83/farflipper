@@ -49,6 +49,7 @@ private:
 
 	bool loadStartupData(HANDLE serial);
 	bool startRPCSession(HANDLE serial);
+	bool startSession(HANDLE serial, const CString& deviceName);
 	int getCommandId();
 
 	bool rpcSend(PB::Main message, bool hasNext = false, int commandId = -1);

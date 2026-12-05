@@ -22,10 +22,11 @@ bool protobuff::open()
 	close();
 
 	if (!m_port.IsEmpty()) {
+		// the port is known from an earlier open(): closing it ended the
+		// Flipper's RPC session, so start the session again
 		auto serial = openSerial(m_port);
 		if (detectFlipper(serial)) {
-			m_serial = serial;
-			return true;
+			return startSession(serial, m_port);
 		}
 		closeSerial(serial);
 	}
@@ -42,37 +43,43 @@ bool protobuff::open()
 		deviceName.Format(L"\\\\.\\COM%d", portNumber);
 		auto serial = openSerial(deviceName);
 		if (detectFlipper(serial)) {
-			if (!loadStartupData(serial)) {
-				closeSerial(serial);
-				return false;
-			}
-
-			if (!startRPCSession(serial)) {
-				closeSerial(serial);
-				return false;
-			}
-
-			// Set timeouts
-			COMMTIMEOUTS timeout = { 0 };
-			timeout.ReadIntervalTimeout = 500;
-			timeout.ReadTotalTimeoutConstant = 50;
-			timeout.ReadTotalTimeoutMultiplier = 500;
-			timeout.WriteTotalTimeoutConstant = 50;
-			timeout.WriteTotalTimeoutMultiplier = 10;
-
-			if (!SetCommTimeouts(serial, &timeout)) {
-				closeSerial(serial);
-				return INVALID_HANDLE_VALUE;
-			}
-
-			m_serial = serial;
-			m_port = deviceName;
-
-			return true;
+			return startSession(serial, deviceName);
 		}
 		closeSerial(serial);
 	}
 	return false;
+}
+
+// serial: a port detectFlipper() accepted; on failure it is closed
+bool protobuff::startSession(HANDLE serial, const CString& deviceName)
+{
+	if (!loadStartupData(serial)) {
+		closeSerial(serial);
+		return false;
+	}
+
+	if (!startRPCSession(serial)) {
+		closeSerial(serial);
+		return false;
+	}
+
+	// Set timeouts
+	COMMTIMEOUTS timeout = { 0 };
+	timeout.ReadIntervalTimeout = 500;
+	timeout.ReadTotalTimeoutConstant = 50;
+	timeout.ReadTotalTimeoutMultiplier = 500;
+	timeout.WriteTotalTimeoutConstant = 50;
+	timeout.WriteTotalTimeoutMultiplier = 10;
+
+	if (!SetCommTimeouts(serial, &timeout)) {
+		closeSerial(serial);
+		return false;
+	}
+
+	m_serial = serial;
+	m_port = deviceName;
+
+	return true;
 }
 
 void protobuff::close()
