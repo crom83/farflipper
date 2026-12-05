@@ -1,7 +1,7 @@
 # farflipper on macOS (far2mac)
 
 farflipper is a FAR Manager 3 plugin. On macOS it runs in
-[far2mac](https://github.com/crom83/far2m-mac) through far2m-mac's
+[far2mac](https://github.com/crom83/far2mac) through far2m-mac's
 `far3compat` adapter. The Windows sources are used as they are; the
 macOS-only bits are under `#ifndef _WIN32` and in this folder.
 
