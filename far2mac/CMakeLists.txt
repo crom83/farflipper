@@ -12,7 +12,7 @@ if (NOT COMMAND far3_add_plugin)
 	project(farflipper C CXX)
 	set(FAR2M_SOURCE_DIR "" CACHE PATH "far2m-mac sources; fetched from FAR2M_GIT_REPOSITORY when empty")
 	set(FAR2M_GIT_REPOSITORY "https://github.com/crom83/far2mac.git" CACHE STRING "")
-	set(FAR2M_GIT_TAG "far3compat" CACHE STRING "far2m-mac branch or tag with far3compat")
+	set(FAR2M_GIT_TAG "master" CACHE STRING "far2mac branch or tag to fetch")
 	if (NOT FAR2M_SOURCE_DIR)
 		include(FetchContent)
 		# sources only: SOURCE_SUBDIR has no CMakeLists.txt, far2m itself is not configured

@@ -27,7 +27,7 @@ Options:
 
 - `-DFAR2M_SOURCE_DIR=<path>`: use a far2m-mac checkout you already have
   instead of fetching one.
-- `-DFAR2M_GIT_TAG=<branch or tag>`: which far2m-mac to fetch.
+- `-DFAR2M_GIT_TAG=<branch or tag>`: which far2mac to fetch (default: master).
 - `-DFAR2MAC_USER_PLUGINS_DIR=<dir>`: put the plugin somewhere else.
 
 When you build far2m-mac itself, it can build the plugin too:
