@@ -168,11 +168,22 @@ int farflipper::CopyErrorDialog(LPCTSTR sTitle, CString sRes)
 		sRes.TrimRight();
 		sRes.Replace(_T("\r"), _T(""));
 
+		// FMSG_ALLINONE: the last 3 lines are the buttons, so no empty line
+		// may come before them (it used to be a 4th, empty, button)
+		errmsg.Format(_T("%s\n%s"), sTitle, LOC(MCopyError));
 		if (!sRes.IsEmpty())
-			sRes += _T("\n\n");
-		errmsg.Format(_T("%s\n%s\n\n%s\n\n%s\n%s\n%s"), sTitle, LOC(MCopyError), sRes, LOC(MRetry), LOC(MSkip), LOC(MCancel));
+		{
+			errmsg += _T("\n\n");
+			errmsg += sRes;
+		}
+		errmsg += _T("\n");
+		errmsg += LOC(MRetry);
+		errmsg += _T("\n");
+		errmsg += LOC(MSkip);
+		errmsg += _T("\n");
+		errmsg += LOC(MCancel);
 
-		ret = ShowMessage(errmsg, 4, _F("copyerror"), true);
+		ret = ShowMessage(errmsg, 3, _F("copyerror"), true);
 		m_procStruct.Restore();
 	}
 
@@ -181,8 +192,6 @@ int farflipper::CopyErrorDialog(LPCTSTR sTitle, CString sRes)
 	case 0:
 		return RETRY;
 	case 1:
-		return RETRY;
-	case 2:
 		return SKIP;
 	default:
 		return FALSE;
