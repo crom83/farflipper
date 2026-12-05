@@ -700,7 +700,7 @@ int protobuff::encodeVarint(int value, UINT8 *output) {
 
 int protobuff::readVariantSize()
 {
-	DWORD MASK = (1 << 32) - 1;
+	DWORD MASK = 0xFFFFFFFF; // was (1 << 32) - 1: undefined behaviour, clang miscompiles it
 	DWORD result = 0;
 	DWORD shift = 0;
 	DWORD r = 0;
