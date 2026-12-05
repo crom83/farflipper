@@ -417,6 +417,7 @@ BOOL DeletePanelItems(CString& sPath, struct PluginPanelItem* PanelItem, int Ite
   return result;
 }
 
+#ifdef _WIN32
 BOOL ExecuteCommandLine(const CString &command, const CString& path, const CString & parameters, bool wait)
 {
   SHELLEXECUTEINFO ShExecInfo = { 0 };
@@ -442,6 +443,20 @@ BOOL ExecuteCommandLine(const CString &command, const CString& path, const CStri
 
   return FALSE;
 }
+#else
+#include <WideMB.h>
+// macOS: no shell verbs; run the program with its parameters through /bin/sh
+BOOL ExecuteCommandLine(const CString &command, const CString& path, const CString & parameters, bool wait)
+{
+  std::string cmd;
+  if (!path.IsEmpty())
+    cmd = "cd '" + Wide2MB(path.GetString()) + "' && ";
+  cmd += "'" + Wide2MB(command.GetString()) + "' " + Wide2MB(parameters.GetString());
+  if (!wait)
+    cmd = "(" + cmd + ") >/dev/null 2>&1 &";
+  return system(cmd.c_str()) == 0 ? TRUE : FALSE;
+}
+#endif
 
 void Log(CString msg)
 {

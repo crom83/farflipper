@@ -487,6 +487,22 @@ CString UTF8toW(LPCTSTR str, bool unescape)
   return s;
 }
 
+#ifndef _WIN32
+// macOS: digits grouped by three with a space, as far2m shows sizes
+CString FormatNumber(UINT64 str)
+{
+  CString digits;
+  digits.Format(L"%llu", (unsigned long long)str);
+  CString res;
+  const int n = digits.GetLength();
+  for (int i = 0; i < n; ++i) {
+    if (i && (n - i) % 3 == 0)
+      res+= L' ';
+    res+= digits[i];
+  }
+  return res;
+}
+#else
 CString FormatNumber(UINT64 str)
 {
   static bool first = true;
@@ -516,6 +532,7 @@ CString FormatNumber(UINT64 str)
   my_free(buf);
   return res;
 }
+#endif
 
 CString FormatSize(CString formatNum, CString formatText, UINT64 cb, bool clean)
 {

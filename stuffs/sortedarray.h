@@ -216,13 +216,13 @@ public:
   }
 	bool IsEmpty()
 	{
-		return GetSize() == 0;
+		return this->GetSize() == 0;
 	}
 	void SwapItems(int i, int j)
 	{
-		TYPE * pData = GetData();
+		TYPE * pData = this->GetData();
 		if (!pData || 
-			i >= GetSize() || j >= GetSize() || 
+			i >= this->GetSize() || j >= this->GetSize() || 
 			i < 0 || j < 0)
 			return;
 
@@ -232,7 +232,7 @@ public:
 	}
 	bool RandomShuffle()
 	{
-		int size = GetSize();
+		int size = this->GetSize();
 		if (size <= 1) 
 			return false;
 
@@ -240,7 +240,7 @@ public:
 		const int _RANDOM_MAX = (1U << _RANDOM_BITS) - 1;
 
 		int _Next = 0;
-		for (int _Index = 2; ++_Next != GetSize(); ++_Index)
+		for (int _Index = 2; ++_Next != this->GetSize(); ++_Index)
 		{	// assume unsigned long big enough for _Diff count
 			unsigned long _Rm = _RANDOM_MAX;
 			unsigned long _Rn = ::rand() & _RANDOM_MAX;
@@ -258,12 +258,12 @@ public:
 		if (IsEmpty())
 			return;
 
-		for (int i = 0; i < GetSize()/2; i++)
-			SwapItems(i, GetSize()-i-1);
+		for (int i = 0; i < this->GetSize()/2; i++)
+			SwapItems(i, this->GetSize()-i-1);
 	}
   void Sort(CSA_INT nLowIndex = 0, CSA_INT nHighIndex = -1)
   {
-    CSA_INT nSize = GetSize();
+    CSA_INT nSize = this->GetSize();
 
     //Sort all the data?
 	  if (nHighIndex == -1)

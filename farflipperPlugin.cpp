@@ -1,6 +1,7 @@
 #include "stdafx.h"
 #include "farflipperPlugin.h"
 
+#ifdef _WIN32
 BOOL APIENTRY DllMain(HMODULE hModule, DWORD ul_reason_for_call, LPVOID lpReserved)
 {
 	switch (ul_reason_for_call)
@@ -17,6 +18,7 @@ BOOL APIENTRY DllMain(HMODULE hModule, DWORD ul_reason_for_call, LPVOID lpReserv
 	}
 	return TRUE;
 }
+#endif
 
 void WINAPI GetGlobalInfoW(struct GlobalInfo* Info)
 {
@@ -323,7 +325,7 @@ intptr_t WINAPI GetFilesW(struct GetFilesInfo* Info)
 	if (result == TRUE && Info->Move)
 	{
 		Info->OpMode |= OPM_SILENT;
-		if (flipper->DeleteFiles(Info->PanelItem, static_cast<int>(Info->ItemsNumber), Info->OpMode) == False)
+		if (flipper->DeleteFiles(Info->PanelItem, static_cast<int>(Info->ItemsNumber), Info->OpMode) == FALSE)
 			return FALSE;
 
 		Info->DestPath = _C(dest);

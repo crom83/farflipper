@@ -9,7 +9,9 @@ const enum ConfigID
   ID_Cancel = 6,
 };
 
+#ifdef _WIN32
 BOOL	APIENTRY DllMain( HMODULE hModule, DWORD  ul_reason_for_call, LPVOID lpReserved);
+#endif
 void	WINAPI GetGlobalInfoW(struct GlobalInfo *Info);
 void	WINAPI  SetStartupInfoW(const struct PluginStartupInfo *Info);
 void	WINAPI  GetPluginInfoW(struct PluginInfo *Info);

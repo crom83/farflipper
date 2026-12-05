@@ -27,6 +27,7 @@
 #define WIN32_LEAN_AND_MEAN		// Exclude rarely-used stuff from Windows headers
 // Windows Header Files:
 
+#ifdef _WIN32
 #include <windows.h>
 #define _WINSOCK_DEPRECATED_NO_WARNINGS
 #include <shellapi.h>
@@ -35,6 +36,12 @@
 #define _WTL_USE_CSTRING
 #define _ATL_USE_CSTRING_FLOAT
 #include <atlmisc.h>
+#else
+// macOS (far2mac): WinPort's windows.h, far3compat's ATL shim and FAR3 SDK
+#include <windows.h>
+#include <atlbase.h>
+#include <atlmisc.h>
+#endif
 #include "stuffs/SortedArray.h"
 
 typedef CSimpleMap<CString, CString> strmap;
@@ -43,9 +50,26 @@ typedef CSortedArray<int, int&> simpvec;
 
 //FAR includes
 #define _FAR_USE_FARFINDDATA
+#ifdef _WIN32
 #include "includes\FARUnicode\eplugin.hpp"
 #include "includes\FARUnicode\plugin.hpp"
 #include "includes\FARUnicode\farcolor.hpp"
+#else
+#include <plugin.hpp>
+// from includes/FARUnicode/eplugin.hpp, whose _stdButton array would be
+// defined in every object file
+struct InitDialogItem
+{
+  int Type;
+  int X1, Y1, X2, Y2;
+  int Focus;
+  INT_PTR Selected;
+  unsigned int Flags;
+  int DefaultButton;
+  wchar_t *Data;
+};
+#include <farcolor.hpp>
+#endif
 
 #define _F(x)     L ## x
 #define farStr wchar_t
@@ -54,7 +78,11 @@ typedef CSortedArray<int, int&> simpvec;
 #define lstrcatF lstrcatW
 #define lstrcmpF lstrcmpW
 
+#ifdef _WIN32
 #define _C(x)      (wchar_t*)(LPCTSTR)##x
+#else
+#define _C(x)      (wchar_t*)(LPCTSTR)(x)
+#endif
 
 
 #include "version.info"

@@ -1,4 +1,5 @@
 #pragma once
+#ifdef _WIN32
 #define INTMAX_MAX      9223372036854775807i64
 //
 //#include <ratio>
@@ -9,6 +10,17 @@
 #include "protobuf/property.pb.h"
 #include "protobuf/storage.pb.h"
 #include "protobuf/system.pb.h"
+#else
+// macOS (far2mac): generated at build time from far2mac/proto
+#include <functional>
+#include "application.pb.h"
+#include "flipper.pb.h"
+#include "gpio.pb.h"
+#include "gui.pb.h"
+#include "property.pb.h"
+#include "storage.pb.h"
+#include "system.pb.h"
+#endif
 
 typedef std::function<bool(int n)> FlipperProgressCallback;
 

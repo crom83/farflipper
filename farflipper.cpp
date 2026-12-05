@@ -917,7 +917,11 @@ int farflipper::UploadDirGetFiles(LPCTSTR sSrc, LPCTSTR sDst, CCopyRecords& file
 		auto rec = new CCopyRecord;
 		rec->src = sname;
 		rec->dst = dname;
+#ifdef _WIN32
 		rec->size = fd.nFileSizeHigh * (MAXDWORD + UINT64(1)) + fd.nFileSizeLow;
+#else
+		rec->size = fd.nFileSize;
+#endif
 		rec->dir = 0;
 		FileTimeToUnixTime(&fd.ftLastWriteTime, &rec->time);
 		files.Add(rec);
