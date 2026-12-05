@@ -55,7 +55,23 @@ enum
 	MDeleteWarn,
 	MCopyDeleteError,
 
-	MWarningTitle
+	MWarningTitle,
+
+	MErrNoReply,
+	MErrLocalRead,
+	MErrLocalWrite,
+	MErrBusy,
+	MErrStorageNotReady,
+	MErrExist,
+	MErrNotExist,
+	MErrInvalidParam,
+	MErrDenied,
+	MErrInvalidName,
+	MErrInternal,
+	MErrNotImplemented,
+	MErrAlreadyOpen,
+	MErrDirNotEmpty,
+	MErrFlipper
 };
 
 #endif

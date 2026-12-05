@@ -40,6 +40,7 @@ private:
 	CString m_port;
 	bool m_debug;
 	int m_commandId;
+	int m_lastError = 0;
 	CStringMap m_startupData;
 	
 	HANDLE openSerial(CString port);
@@ -64,6 +65,11 @@ private:
 	void clearStartupData();
 
 public:
+	// why the last downloadFile/uploadFile failed: a Flipper CommandStatus
+	// (> 0) or one of these
+	enum { ERR_NONE = 0, ERR_NO_REPLY = -1, ERR_LOCAL_READ = -2, ERR_LOCAL_WRITE = -3 };
+	int lastError() const { return m_lastError; }
+
 	protobuff(bool debug);
 	~protobuff();
 

@@ -198,6 +198,31 @@ int farflipper::CopyErrorDialog(LPCTSTR sTitle, CString sRes)
 	}
 }
 
+CString farflipper::CopyErrorText(int error)
+{
+	switch (error)
+	{
+	case protobuff::ERR_NONE:                return CString();
+	case protobuff::ERR_NO_REPLY:            return LOC(MErrNoReply);
+	case protobuff::ERR_LOCAL_READ:          return LOC(MErrLocalRead);
+	case protobuff::ERR_LOCAL_WRITE:         return LOC(MErrLocalWrite);
+	case PB::ERROR_BUSY:                     return LOC(MErrBusy);
+	case PB::ERROR_STORAGE_NOT_READY:        return LOC(MErrStorageNotReady);
+	case PB::ERROR_STORAGE_EXIST:            return LOC(MErrExist);
+	case PB::ERROR_STORAGE_NOT_EXIST:        return LOC(MErrNotExist);
+	case PB::ERROR_STORAGE_INVALID_PARAMETER: return LOC(MErrInvalidParam);
+	case PB::ERROR_STORAGE_DENIED:           return LOC(MErrDenied);
+	case PB::ERROR_STORAGE_INVALID_NAME:     return LOC(MErrInvalidName);
+	case PB::ERROR_STORAGE_INTERNAL:         return LOC(MErrInternal);
+	case PB::ERROR_STORAGE_NOT_IMPLEMENTED:  return LOC(MErrNotImplemented);
+	case PB::ERROR_STORAGE_ALREADY_OPEN:     return LOC(MErrAlreadyOpen);
+	case PB::ERROR_STORAGE_DIR_NOT_EMPTY:    return LOC(MErrDirNotEmpty);
+	}
+	CString text;
+	text.Format(LOC(MErrFlipper), error);
+	return text;
+}
+
 int farflipper::CopyDeleteErrorDialog(LPCTSTR sTitle, LPCTSTR sName)
 {
 	if (m_procStruct.Hide())
@@ -393,7 +418,10 @@ int farflipper::GetItems(PluginPanelItem* PanelItem, int ItemsNumber, const CStr
 			};
 			result = protobuf.downloadFile(files[i]->src, files[i]->dst, callback) ? TRUE : FALSE;
 			if (result == FALSE)
+			{
+				sRes = CopyErrorText(protobuf.lastError());
 				result = CopyErrorDialog(LOC(MGetFile), sRes);
+			}
 		} while (result == RETRY);
 
 		if (result == FALSE || m_bForceBreak)
@@ -554,7 +582,10 @@ int farflipper::PutItems(PluginPanelItem* PanelItem, int ItemsNumber, const CStr
 			};
 			result = protobuf.uploadFile(files[i]->src, files[i]->dst, callback);
 			if (result == FALSE)
+			{
+				sRes = CopyErrorText(protobuf.lastError());
 				result = CopyErrorDialog(LOC(MPutFile), sRes);
+			}
 		} while (result == RETRY);
 
 		if (result == FALSE || m_bForceBreak)

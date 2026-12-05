@@ -191,13 +191,16 @@ bool protobuff::downloadFile(CString path, CString dest, FlipperProgressCallback
 	file = ansi;
 	my_free(ansi);
 
+	m_lastError = ERR_NONE;
 	if (FileExists(dest))
 		DeleteFile(dest);
 	MakeDirs(ExtractPath(dest, false));
 
 	HANDLE hFile = CreateFile(dest, GENERIC_WRITE, FILE_SHARE_READ, nullptr, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
-	if (hFile == INVALID_HANDLE_VALUE)
+	if (hFile == INVALID_HANDLE_VALUE) {
+		m_lastError = ERR_LOCAL_WRITE;
 		return FALSE;
+	}
 
 	//SetFileTime(hFile, &ft, &ft, &ft);
 
@@ -209,6 +212,9 @@ bool protobuff::downloadFile(CString path, CString dest, FlipperProgressCallback
 
 	if (!rpcSend(message)) {
 		message.clear_storage_timestamp_request();
+		CloseHandle(hFile);
+		DeleteFile(dest);
+		m_lastError = ERR_NO_REPLY;
 		return false;
 	}
 	message.clear_storage_timestamp_request();
@@ -218,6 +224,16 @@ bool protobuff::downloadFile(CString path, CString dest, FlipperProgressCallback
 		UINT8* buffer = nullptr;
 		if (!rpcRead(received, buffer)) {
 			CloseHandle(hFile);
+			DeleteFile(dest); // no half-written file left behind
+			m_lastError = ERR_NO_REPLY;
+			return false;
+		}
+		if (received.command_status() != 0) {
+			// e.g. the file is gone: an error reply has no data
+			my_free(buffer);
+			CloseHandle(hFile);
+			DeleteFile(dest); // no half-written file left behind
+			m_lastError = received.command_status();
 			return false;
 		}
 
@@ -230,6 +246,8 @@ bool protobuff::downloadFile(CString path, CString dest, FlipperProgressCallback
 		{
 			my_free(buffer);
 			CloseHandle(hFile);
+			DeleteFile(dest); // no half-written file left behind
+			m_lastError = ERR_LOCAL_WRITE;
 			return false;
 		}
 
@@ -258,9 +276,12 @@ bool protobuff::uploadFile(CString path, CString dest, FlipperProgressCallback p
 	file = ansi;
 	my_free(ansi);
 
+	m_lastError = ERR_NONE;
 	HANDLE hFile = CreateFile(path, GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr);
-	if (hFile == INVALID_HANDLE_VALUE)
+	if (hFile == INVALID_HANDLE_VALUE) {
+		m_lastError = ERR_LOCAL_READ;
 		return false;
+	}
 
 	auto request = new PB_Storage::WriteRequest();
 	request->set_path(file);
@@ -288,6 +309,7 @@ bool protobuff::uploadFile(CString path, CString dest, FlipperProgressCallback p
 			message.clear_storage_write_request();
 			my_free(readBuffer);
 			CloseHandle(hFile);
+			m_lastError = ERR_NO_REPLY;
 			return false;
 		}
 
@@ -310,10 +332,13 @@ bool protobuff::uploadFile(CString path, CString dest, FlipperProgressCallback p
 	PB::Main received;
 	UINT8* buffer = nullptr;
 	if (!rpcRead(received, buffer)) {
+		m_lastError = ERR_NO_REPLY;
 		return false;
 	}
 
 	auto status = received.command_status() == 0;
+	if (!status)
+		m_lastError = received.command_status();
 	my_free(buffer);
 
 	return status;

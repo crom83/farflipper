@@ -229,6 +229,7 @@ public:
 	void ShowProgressMessage();
 	bool BreakProcessDialog();
 	int CopyErrorDialog(LPCTSTR sTitle, CString sErr);
+	CString CopyErrorText(int error);
 	int CopyDeleteErrorDialog(LPCTSTR sTitle, LPCTSTR sErr);
 	void ShowError(CString& error);
 	void NotFoundError();
