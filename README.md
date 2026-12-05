@@ -26,3 +26,11 @@ cmake -S far2mac -B build && cmake --build build -j
 ```
 
 See [far2mac/README.md](far2mac/README.md) for details.
+
+## License
+
+GNU GPLv2, see [LICENSE.txt](LICENSE.txt). Third-party files keep their
+own licenses: the WTL headers in `includes/` (MS-PL), the FAR Manager SDK
+in `includes/FARUnicode` (BSD 3-clause) and the Flipper protobuf
+definitions from
+[flipperzero-protobuf](https://github.com/flipperdevices/flipperzero-protobuf).
